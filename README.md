@@ -1,3 +1,33 @@
+### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
+
+* **Target Platform:** Raspberry Pi Compute Module 4 (`aarch64`, kernel `6.18.50+rpt-rpi-v8`)
+* **Patch Scope:** `fs/smb/server/oplock.c` (`clear_and_wake_up_bit` atomic bit-clear and wait-queue wakeup cleanup)
+
+#### Completed Steps
+- **Kernel Tree & `vermagic` Alignment:** Cloned `rpi-6.18.y`, synced the booted kernel's `.config` and `Module.symvers`, and aligned `SUBLEVEL=50` and `EXTRAVERSION=+rpt-rpi-v8` (`6.18.50+rpt-rpi-v8 SMP preempt mod_unload modversions aarch64`).
+- **On-Device Build & Module Insertion:** Enabled temporary `ccflags-y += -DDEBUG` in `fs/smb/server/Makefile`, compiled `ksmbd.ko` natively on the CM4, loaded dependencies (`libmd5`, `libarc4`, `nls_ucs2_utils`), and verified active module taint (`O`) alongside `ksmbd.mountd` listening on TCP port `445`.
+- **Oplock Trace Instrumentation:** Enabled `[oplock]` subsystem logging in `/sys/class/ksmbd-control/debug` (`ksmbd.control -d oplock`) with live `dmesg -w` monitoring.
+
+#### Next Steps
+- [ ] Run concurrent multi-client SMB file opens/writes to trigger oplock and lease breaks across `fs/smb/server/oplock.c`.
+- [ ] Verify clean wait-queue wakeups and lock teardown in `dmesg` and `/proc/locks`.
+- [ ] Remove temporary `ccflags-y += -DDEBUG` from `fs/smb/server/Makefile` and generate the final upstream patch.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # Linux Kernel SMB Subsystem: Oplock Patch & Validation
 
 Experimental patch for the in-kernel SMB server (`fs/smb/server/oplock.c`) focused on refining opportunistic lock handling and concurrency control.
