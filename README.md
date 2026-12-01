@@ -14,9 +14,7 @@
 - [ ] Remove temporary `ccflags-y += -DDEBUG` from `fs/smb/server/Makefile` and generate the final upstream patch.
 
 
-
-
-
+* ![oplock live debug](./docs/oplock_debug.png)
 
 
 
