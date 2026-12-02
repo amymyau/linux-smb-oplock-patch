@@ -1,3 +1,26 @@
+## Bare-Metal Validation: `ksmbd` Oplock/Lease Break Concurrency (`fs/smb/server/oplock.c`)
+
+### Overview
+Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `fs/smb/server/oplock.c`) to replace the open-coded `clear_bit_unlock()`, `smp_mb__after_atomic()`, and `wake_up_bit()` sequence with the unified `clear_and_wake_up_bit()` helper, preserving release/memory-barrier ordering while simplifying wait-queue wakeup logic.
+
+### Test Bench & Environment
+* **Hardware:** Raspberry Pi Compute Module 4 (`CM4108032`, 8GB RAM, 32GB eMMC) + NVMe storage
+* **Target Kernel:** `6.18.50+rpt-rpi-v8` (`aarch64` bare-metal build with out-of-tree `ksmbd.ko` and `ksmbd-tools`)
+* **Instrumentation:** Built `ksmbd.ko` with `-DDEBUG` and enabled runtime `[oplock]` tracing via `/sys/class/ksmbd-control/debug` (`ksmbd.control -d oplock`)
+
+### Validation Methodology
+1. **Isolated Dual-Session SMB3.1.1 Contention:** Mounted two local CIFS clients (`/mnt/smb1` and `/mnt/smb2`) against `//127.0.0.1/smbtest` using `vers=3.1.1,cache=strict,nosharesock` so `cifs.ko` established two distinct TCP sockets and SMB2 ClientGUIDs rather than coalescing requests in the local VFS cache.
+2. **Concurrent Lease Break Trigger:** Automated overlapping `open()` / `write()` / `flush()` file operations across both mounts (`~/test_oplock.sh`) to acquire an exclusive lease on Client 1 and force an immediate SMB2.1/3.x lease break from Client 2.
+3. **Stress & Kernel Integrity Verification:** Executed 50 consecutive back-to-back oplock/lease break cycles while monitoring `dmesg` for `BUG`, `WARNING`, `Call Trace`, or `hung_task` events.
+
+### Kernel `dmesg` Trace (Verified Lease Break & Wakeup)
+```text
+[11297.741142] ksmbd: request to send oplock(level : 0x1) break notification
+[11297.749772] ksmbd: smb21 lease break, lease state(0x0)
+[11297.756006] ksmbd: found opinfo
+[11297.760209] ksmbd: oplock granted = 0
+
+
 ### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
 
 * **Target Platform:** Raspberry Pi Compute Module 4 (`aarch64`, kernel `6.18.50+rpt-rpi-v8`)
