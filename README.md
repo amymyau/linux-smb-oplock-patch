@@ -18,7 +18,7 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 ### Cleaned up build artifacts and formatting to pass  
 * ![oplock_patch](./docs/oplock_patch.png)
 
-### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
+## Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
 
 * **Target Platform:** Raspberry Pi Compute Module 4 (`aarch64`, kernel `6.18.50+rpt-rpi-v8`)
 * **Patch Scope:** `fs/smb/server/oplock.c` (`clear_and_wake_up_bit` atomic bit-clear and wait-queue wakeup cleanup)
@@ -35,7 +35,7 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 
 
 
-# Linux Kernel SMB Subsystem: Oplock Patch & Validation
+## Linux Kernel SMB Subsystem: Oplock Patch & Validation
 
 Experimental patch for the in-kernel SMB server (`fs/smb/server/oplock.c`) focused on refining opportunistic lock handling and concurrency control.
 
