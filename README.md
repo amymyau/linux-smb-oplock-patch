@@ -14,10 +14,8 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 3. **Stress & Kernel Integrity Verification:** Executed 50 consecutive back-to-back oplock/lease break cycles while monitoring `dmesg` for `BUG`, `WARNING`, `Call Trace`, or `hung_task` events.
 
 ### Kernel `dmesg` Trace (Verified Lease Break & Wakeup)
-
 * ![oplock debug_trace](./docs/oplock_debug_trace.png)
-
- 
+### Cleaned up build artifacts and formatting to pass  
 * ![oplock_patch](./docs/oplock_patch.png)
 
 ### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
