@@ -16,6 +16,8 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 ### Kernel `dmesg` Trace (Verified Lease Break & Wakeup)
 
 * ![oplock debug_trace](./docs/oplock_debug_trace.png)
+
+ 
 * ![oplock_patch](./docs/oplock_patch.png)
 
 ### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
