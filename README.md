@@ -15,7 +15,8 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 
 ### Kernel `dmesg` Trace (Verified Lease Break & Wakeup)
 
-* ![oplock live debug](./docs/oplock_debug_trace.png)
+* ![oplock debug_trace](./docs/oplock_debug_trace.png)
+* ![oplock_patch](./docs/oplock_patch.png)
 
 ### Summary: Bare-Metal `ksmbd` `oplock.c` Validation Setup on Raspberry Pi CM4
 
@@ -31,17 +32,6 @@ Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `f
 - [ ] Run concurrent multi-client SMB file opens/writes to trigger oplock and lease breaks across `fs/smb/server/oplock.c`.
 - [ ] Verify clean wait-queue wakeups and lock teardown in `dmesg` and `/proc/locks`.
 - [ ] Remove temporary `ccflags-y += -DDEBUG` from `fs/smb/server/Makefile` and generate the final upstream patch.
-
-
-* ![oplock live debug](./docs/oplock_debug.png)
-
-
-
-
-
-
-
-
 
 
 
