@@ -3,6 +3,8 @@
 ### Overview
 Refactored `wake_up_oplock_break()` in the Linux kernel SMB3 server (`ksmbd`, `fs/smb/server/oplock.c`) to replace the open-coded `clear_bit_unlock()`, `smp_mb__after_atomic()`, and `wake_up_bit()` sequence with the unified `clear_and_wake_up_bit()` helper, preserving release/memory-barrier ordering while simplifying wait-queue wakeup logic.
 
+Upstream check against `torvalds/linux.git` prior to patch submission confirmed that the surrounding oplock path had already evolved upstream, avoiding a stale patch against `6.18.y`.
+
 ### Test Bench & Environment
 * **Hardware:** Raspberry Pi Compute Module 4 (`CM4108032`, 8GB RAM, 32GB eMMC) + NVMe storage
 * **Target Kernel:** `6.18.50+rpt-rpi-v8` (`aarch64` bare-metal build with out-of-tree `ksmbd.ko` and `ksmbd-tools`)
